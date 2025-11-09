@@ -1,0 +1,117 @@
+/* Minimalist, stark black-and-white, typewriter aesthetics */
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #222222;
+  --rule: #000000;
+  --maxw: 76ch; /* typewriter-friendly width */
+  --lh: 1.7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: 'Special Elite', 'Courier New', Courier, monospace;
+  font-size: 18px;
+  line-height: var(--lh);
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.header {
+  padding: 3rem 1rem 1rem 1rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.title {
+  margin: 0 0 0.25rem 0;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.subtitle {
+  margin: 0.25rem 0 0.5rem 0;
+  color: var(--muted);
+}
+
+.meta {
+  display: inline-flex;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem 1rem;
+}
+
+.content h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.25rem;
+}
+
+.content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 400;
+}
+
+.content p {
+  margin: 0.75rem 0;
+}
+
+.content ul, .content ol {
+  padding-left: 1.25rem;
+}
+
+.lede {
+  margin-top: 1rem;
+}
+
+.lede-paragraph::first-letter {
+  font-size: 2.4em;
+  padding-right: 0.1em;
+  line-height: 1;
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--rule);
+  padding-top: 1rem;
+  color: var(--muted);
+}
+
+.site-footer {
+  margin-top: auto;
+  border-top: 2px solid var(--rule);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Print-friendly tweaks */
+@media print {
+  .header, .site-footer { border-color: #000; }
+  a::after { content: " (" attr(href) ")"; }
+}
